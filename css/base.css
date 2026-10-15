@@ -1,7 +1,7 @@
 /* 
     全站預設樣式和文字樣式
 */
-
+/* 頁面預設 */
 body {
     margin: 0;
     background: var(--paper);
