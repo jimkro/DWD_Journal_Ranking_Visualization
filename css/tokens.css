@@ -49,6 +49,8 @@
     --content-width: 1104px;
     --page-margin: 168px;
     --nav-height: 96px;
+    --grid-size: 24px; /* 方格紙小格 */
+    --grid-major: 120px; /* 方格紙大格 (5小格) */
 
     /* === 字體 === */
     --font-hand: "LXGW WenKai TC", serif;
