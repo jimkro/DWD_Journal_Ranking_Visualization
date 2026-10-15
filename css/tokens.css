@@ -49,4 +49,8 @@
     --content-width: 1104px;
     --page-margin: 168px;
     --nav-height: 96px;
+
+    /* === 字體 === */
+    --font-hand: "LXGW WenKai TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
 }
