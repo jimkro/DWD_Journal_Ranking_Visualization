@@ -1,0 +1,52 @@
+/*
+    全站的美術設計參數檔案
+    1. 顏色
+    2. 尺寸
+*/
+:root {
+    /* === 顏色區域 ===*/
+    /* 紙 */
+    --paper: #eef3e3;
+    --grid-line-thick: #DEECCE;
+    --grid-line-light: #E5F0D6;
+
+    /* 筆 */
+    --pen-blue: #34508c;
+    --pen-red: #c8382b;
+    --pencil: #3b403c;
+    --pencil-light: #8c9488;
+    --highlighter: #f2e04b;
+
+    /* 國家 (共 18 個) */
+    /* 歷年前 8 名 + 臺灣有全站專屬色 */
+    --country-ca: #8e4a72; /* 加拿大 */
+    --country-cn: #8a5a38; /* 中國 */
+    --country-de: #2f7a55; /* 德國 */
+    --country-fr: #6a4c9c; /* 法國 */
+    --country-gb: #c46a2b; /* 英國 */
+    --country-il: #A5801C; /* 以色列 */
+    --country-it: #2a7f8c; /* 義大利 */
+    --country-us: var(--pen-blue); /* 美國 */
+    --country-tw: var(--pen-red); /* 臺灣 */
+
+    /* 其餘國家沒有專屬色 (用對戰的位置配色)*/
+    --side-left: var(--pencil);
+    --side-right: #646b61;
+    --country-other: var(--pencil-light); /* 非追蹤中國家的顏色 */
+
+    /* === 期刊 (共 6 個) === */
+    --journal-talg: #F4B183;
+    --journal-algorithmica: #EDA6BC;
+    --journal-ic: #A3C8EC;
+    --journal-jcss: #B2D69A;
+    --journal-jacm: #F8D96B;
+    --journal-sicomp: #CDB8EA;
+    
+    /* === 便利貼 === */
+    --sticky-notes: #F6E68A;
+
+    /* === 版面尺寸 === */
+    --content-width: 1104px;
+    --page-margin: 168px;
+    --nav-height: 96px;
+}
