@@ -49,6 +49,10 @@
     text-decoration: none; /* 去除 link 的下底線 */
 }
 
+.nav-link.is-current { 
+    font-weight: 700; 
+}
+
 .page {
     width: var(--content-width);
     margin: 0 auto;
@@ -73,10 +77,10 @@
 
 .sub-switch a {
     text-decoration: none;
-    color: var(--pen-blue);
+    color: var(--pencil-light);
 }
 
-.sub-switch a.highligt {
+.sub-switch a.highlight {
     color: var(--pen-blue);
     font-weight: 700;
 }
@@ -88,5 +92,8 @@
 /* === 區塊與分隔線 === */
 .section {
     padding: 36px 0;
+}
+
+.section + .section {
     border-top: 1px solid var(--pencil-light);
 }
