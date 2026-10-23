@@ -7,6 +7,16 @@ body {
     background: var(--paper);
     color: var(--pencil);
     font-family: var(--font-body);
+    background-image:
+        linear-gradient(var(--grid-line-thick) 1px, transparent 1px), /* 用漸層做到只畫出直線 */
+        linear-gradient(90deg, var(--grid-line-thick) 1px, transparent 1px),
+        linear-gradient(var(--grid-line-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line-light) 1px, transparent 1px);
+    background-size: 
+        var(--grid-major) var(--grid-major),
+        var(--grid-major) var(--grid-major),
+        var(--grid-size) var(--grid-size),
+        var(--grid-size) var(--grid-size);
 }
 
 /* === 手寫 === */
