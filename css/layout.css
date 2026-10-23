@@ -49,19 +49,49 @@
     text-decoration: none; /* 去除 link 的下底線 */
 }
 
-.nav-link.is-current span {
-    padding: 0 6px;
-    font-weight: 700;
-    background: linear-gradient(
-        transparent 40%,
-        var(--highlighter) 40%,
-        var(--highlighter) 85%,
-        transparent 85%
-    );
-}
-
 .page {
     width: var(--content-width);
     margin: 0 auto;
     padding-top: 48px;
+}
+
+/* === 頁面標題列 === */
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+/* 國家 / 期刊切換 */
+.sub-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.sub-switch a {
+    text-decoration: none;
+    color: var(--pen-blue);
+}
+
+.sub-switch a.highligt {
+    color: var(--pen-blue);
+    font-weight: 700;
+}
+
+.sub-switch-slash {
+    color: var(--pencil-light);
+}
+
+/* === 區塊與分隔線 === */
+.section {
+    padding: 36px 0;
+    border-top: 1px solid var(--pencil-light);
+}
+
+/* === 頁尾 === */
+.page-foot {
+    
 }

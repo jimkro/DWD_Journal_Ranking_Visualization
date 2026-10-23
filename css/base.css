@@ -82,3 +82,14 @@ body {
     font-weight: 400;
     line-height: 1.7;
 }
+
+/* === 螢光筆 : 加在目前所在頁面上 === */
+.highlight {
+    padding: 0 6px;
+    background : linear-gradient(
+        transparent 40%,
+        var(--highlighter) 40%,
+        var(--highlighter) 85%,
+        transparent 85%
+    );
+}
