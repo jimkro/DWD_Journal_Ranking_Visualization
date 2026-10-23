@@ -51,6 +51,7 @@
 
 .nav-link.is-current span {
     padding: 0 6px;
+    font-weight: 700;
     background: linear-gradient(
         transparent 40%,
         var(--highlighter) 40%,
