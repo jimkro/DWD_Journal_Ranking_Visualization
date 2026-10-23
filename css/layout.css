@@ -1,0 +1,66 @@
+/*
+    版面與共用元件：導覽列 + 頁面容器
+*/
+
+/* === 導覽列 === */
+.nav-inner {
+    width: var(--content-width);
+    height: var(--nav-height);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    border-bottom: 1.4px solid var(--pen-blue);
+}
+
+/* === 左：logo + 品牌 === */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--pen-blue);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* === 右：頁面切換 === */
+.nav-links {
+    margin-left: auto;
+    display: flex;
+    gap: 16px;
+}
+
+.nav-link {
+    width: 64px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.3px solid var(--pen-blue);
+    font-family: var(--font-hand);
+    font-size: 20px;
+    color: var(--pen-blue);
+    text-decoration: none; /* 去除 link 的下底線 */
+}
+
+.nav-link.is-current span {
+    padding: 0 6px;
+    background: linear-gradient(
+        transparent 40%,
+        var(--highlighter) 40%,
+        var(--highlighter) 85%,
+        transparent 85%
+    );
+}
+
+.page {
+    width: var(--content-width);
+    margin: 0 auto;
+    padding-top: 48px;
+}
