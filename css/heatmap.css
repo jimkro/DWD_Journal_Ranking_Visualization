@@ -1,0 +1,44 @@
+#heatmap {
+    display: grid;
+    grid-template-columns: 120px repeat(21, 1fr);
+    gap: 4px;
+}
+
+.hm-year {
+    font-family: var(--font-hand);
+    font-size: 13px;
+    color: var(--pencil-light);
+    text-align: center;
+}
+
+.hm-label {
+    font-family: var(--font-hand);
+    font-size: 20px;
+    color: var(--pen-blue);
+    align-self: center;
+}
+
+.hm-cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--pencil-light);
+}
+
+#heatmap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    font-family: var(--font-hand);
+    font-size: 16px;
+}
+
+.hm-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hm-swatch {
+    width: 14px;
+    height: 14px;
+}
