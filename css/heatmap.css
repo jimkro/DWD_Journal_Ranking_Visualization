@@ -1,9 +1,11 @@
+/* 熱圖排版：期刊名稱欄 + 21 年 */
 #heatmap {
     display: grid;
     grid-template-columns: 120px repeat(21, 1fr);
     gap: 4px;
 }
 
+/* 橫向年份文字 */
 .hm-year {
     font-family: var(--font-hand);
     font-size: 13px;
@@ -11,6 +13,7 @@
     text-align: center;
 }
 
+/* 期刊名稱 */
 .hm-label {
     font-family: var(--font-hand);
     font-size: 20px;
@@ -18,11 +21,13 @@
     align-self: center;
 }
 
+/* 方塊 */
 .hm-cell {
     aspect-ratio: 1;
     border: 1px solid var(--pencil-light);
 }
 
+/* 圖例 */
 #heatmap-legend {
     display: flex;
     flex-wrap: wrap;
@@ -32,12 +37,14 @@
     font-size: 16px;
 }
 
+/* 圖例：每一國 */
 .hm-legend-item {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
+/* 圖例：色塊 */
 .hm-swatch {
     width: 14px;
     height: 14px;
