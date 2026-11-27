@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/heatmap.css">
+    <link rel="stylesheet" href="css/story.css">
 </head>
 
 <body>
@@ -56,12 +57,19 @@
 
         <!-- 區塊 2 -->
         <section class="section">
-            <!-- TODO : 捲動敘事 -->
+            <div class="story-scroll">
+                <div id="story" class="story">
+                    <div class="story-text"></div>
+                    <div class="story-chart"></div>
+                </div>
+                <div class="story-steps"></div>
+            </div>
         </section>
     </main>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script type="module" src="js/heatmap.js"></script>
+    <script type="module" src="js/story.js"></script>
 </body>
 
 </html>

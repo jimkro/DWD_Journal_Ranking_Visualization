@@ -1,0 +1,200 @@
+.story {
+    position: sticky;
+    top: 15vh;
+    height: 70vh;
+    display: flex;
+    gap: 48px;
+}
+
+.story-text {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.story-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 48px;
+    font-family: var(--font-hand);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--pencil-light);
+}
+
+.story-chart {
+    flex: 1;
+    border: 1.3px solid var(--pencil-light);
+}
+
+.story.is-lit .story-chart {
+    border-color: var(--pen-blue);
+}
+
+.story-step {
+    height: 100vh;
+}
+
+.story .highlight {
+    margin-left: -6px;
+}
+
+.story-nav .highlight {
+    color: var(--pen-blue);
+}
+
+.story-chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.story-chart line {
+    stroke: var(--pencil-light);
+    stroke-width: 1.3;
+}
+
+.story-chart circle {
+    fill: var(--pencil-light);
+}
+
+.story-chart text {
+    font-family: var(--font-hand);
+    text-anchor: middle;
+    fill: var(--pencil-light);
+}
+
+.story-chart .chart-title {
+    text-anchor: start;
+    font-size: 14px;
+}
+
+.tl-name {
+    font-size: 16px;
+}
+
+.tl-year, .tl-tick {
+    font-size: 12px;
+}
+
+.story.is-lit .story-chart line {
+    stroke: var(--pen-blue);
+}
+
+.story.is-lit .story-chart circle {
+    fill: var(--pen-blue);
+}
+
+.story.is-lit .story-chart .chart-title,
+.story.is-lit .story-chart .tl-name,
+.story.is-lit .story-chart .tl-year {
+    fill: var(--pen-blue);
+}
+
+.story-chart rect {
+    fill: var(--pencil-light);
+    fill-opacity: 0.25;
+    stroke: var(--pencil-light);
+    stroke-width: 1.3;
+}
+
+.bar-tick {
+    font-size: 12px;
+}
+
+.story-chart .bar-ytick {
+    text-anchor: end;
+}
+
+.story-chart .avg-label {
+    text-anchor: start;
+    font-size: 14px;
+}
+.story-chart .avg-label.end {
+    text-anchor: end;
+}
+
+.story.is-lit .story-chart rect {
+    fill: var(--pen-blue);
+    stroke: var(--pen-blue);
+}
+
+.story.is-lit .story-chart .avg {
+    stroke: var(--pen-red);
+}
+
+.story.is-lit .story-chart .avg-label {
+    fill: var(--pen-red);
+}
+
+.story-chart polyline {
+    fill: none;
+    stroke: var(--pencil-light);
+    stroke-width: 2;
+}
+
+.story-chart ellipse {
+    fill: none;
+    stroke: var(--pencil-light);
+    stroke-width: 1.3;
+}
+
+.story-chart .end-label {
+    text-anchor: start;
+    font-size: 14px;
+}
+
+.story-chart .mark-label {
+    font-size: 14px;
+}
+
+.story.is-lit .story-chart .line-us {
+    stroke: var(--country-us);
+}
+
+.story.is-lit .story-chart .line-de {
+    stroke: var(--country-de);
+}
+
+.story.is-lit .story-chart .end-label.us {
+    fill: var(--country-us);
+}
+
+.story.is-lit .story-chart .end-label.de {
+    fill: var(--country-de);
+}
+
+.story.is-lit .story-chart ellipse {
+    stroke: var(--pen-red);
+}
+
+.story.is-lit .story-chart .mark-label {
+    fill: var(--pen-red);
+}
+
+.story-steps {
+    margin-top: -70vh;
+}
+
+.story-key .highlight {
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 0.8s ease-out;
+}
+
+.story.is-lit .story-key .highlight {
+    background-size: 100% 100%;
+}
+
+.story-more {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease-out 0.4s, transform 0.6s ease-out 0.4s;
+}
+
+.story.is-lit .story-more {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story-chart * {
+    transition: stroke 0.6s, fill 0.6s;
+}
