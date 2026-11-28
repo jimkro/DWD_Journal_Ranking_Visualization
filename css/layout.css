@@ -4,9 +4,8 @@
 
 /* === 導覽列 === */
 .nav-inner {
-    width: var(--content-width);
     height: var(--nav-height);
-    margin: 0 auto;
+    padding: 0 calc(40 * var(--u));
     display: flex;
     align-items: center;
     border-bottom: 1.4px solid var(--pen-blue);
@@ -16,13 +15,13 @@
 .brand {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: calc(14 * var(--u));
     text-decoration: none;
 }
 
 .brand-logo {
-    width: 40px;
-    height: 40px;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
     fill: none;
     stroke: var(--pen-blue);
     stroke-width: 2;
@@ -33,18 +32,18 @@
 .nav-links {
     margin-left: auto;
     display: flex;
-    gap: 16px;
+    gap: calc(16 * var(--u));
 }
 
 .nav-link {
-    width: 64px;
-    height: 42px;
+    width: calc(64 * var(--u));
+    height: calc(42 * var(--u));
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1.3px solid var(--pen-blue);
     font-family: var(--font-hand);
-    font-size: 20px;
+    font-size: calc(20 * var(--u));
     color: var(--pen-blue);
     text-decoration: none; /* 去除 link 的下底線 */
 }
@@ -56,7 +55,7 @@
 .page {
     width: var(--content-width);
     margin: 0 auto;
-    padding-top: 48px;
+    padding-top: calc(48 * var(--u));
 }
 
 /* === 頁面標題列 === */
@@ -64,15 +63,15 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 32px;
+    margin-bottom: calc(32 * var(--u));
 }
 
 /* 國家 / 期刊切換 */
 .sub-switch {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 12px;
+    gap: calc(4 * var(--u));
+    margin-top: calc(12 * var(--u));
 }
 
 .sub-switch a {
@@ -91,7 +90,7 @@
 
 /* === 區塊與分隔線 === */
 .section {
-    padding: 36px 0;
+    padding: calc(36 * var(--u)) 0;
 }
 
 .section + .section {

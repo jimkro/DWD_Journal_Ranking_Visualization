@@ -46,11 +46,12 @@
     --sticky-notes: #F6E68A;
 
     /* === 版面尺寸 === */
-    --content-width: 1104px;
-    --page-margin: 168px;
-    --nav-height: 96px;
-    --grid-size: 24px; /* 方格紙小格 */
-    --grid-major: 120px; /* 方格紙大格 (5小格) */
+    --u: calc(100vw / 1440);
+    --content-width: calc(1104 * var(--u));
+    --page-margin: calc(168 * var(--u));
+    --nav-height: calc(96 * var(--u));
+    --grid-size: calc(24 * var(--u)); /* 方格紙小格 */
+    --grid-major: calc(120 * var(--u)); /* 方格紙大格 (5小格) */
 
     /* === 字體 === */
     --font-hand: "LXGW WenKai TC", serif;

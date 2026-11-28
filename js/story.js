@@ -23,7 +23,9 @@ const chapters = [
 ];
 
 let timer = null;
-const W = 600, H = 400;
+let current = 0;
+const LAST = chapters.length - 1;
+const W = 630, H = 462;
 const AXIS_Y = 200;
 const X0 = 60, X1 = 540;
 
@@ -190,9 +192,13 @@ function render(chapter) {
         <p class="body-small story-more">${c.more}</p>
     `);
     $(".story-chart").html(charts[chapter]());
+    $(".story-hint").text(
+        chapter === LAST ? "按一下回到第一段或按 ↑ 鍵往前一段" : "按 ↓ 鍵或點一下看下一段"
+    );
 }
 
 function show(chapter) {
+    current = chapter;
     render(chapter);
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -213,5 +219,29 @@ const observer = new IntersectionObserver((entries) => {
 }, {rootMargin: "-50% 0px -50% 0px"});
 
 $(".story-step").each((i, el) => observer.observe(el));
+
+function goTo(i) {
+    $(".story-step")[i].scrollIntoView({block: "center"});
+}
+
+$("#story").on("click", () => {
+    goTo(current === LAST ? 0 : current + 1);
+});
+
+$(document).on("keydown", (e) => {
+    const top = $("#story")[0].getBoundingClientRect().top;
+    const stickTop = parseFloat($("#story").css("top"));
+    const stuck = Math.abs(top - stickTop) < 2;
+    if (!stuck) return;
+
+    if (e.key === "ArrowDown" && current < LAST) {
+        e.preventDefault();
+        goTo(current + 1);
+    }
+    if (e.key === "ArrowUp" && current > 0) {
+        e.preventDefault();
+        goTo(current - 1);
+    }
+});
 
 render(0);

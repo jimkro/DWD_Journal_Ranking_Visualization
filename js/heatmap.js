@@ -15,7 +15,7 @@ function countryColor(code) {
 }
 
 // 方塊背景
-function cellBackgroud(top1) {
+function cellBackground(top1) {
     if (top1.length === 1) return countryColor(top1[0].c);
 
     const step = 100 / top1.length;
@@ -38,7 +38,7 @@ for (const [abbr, journal] of Object.entries(data.journals)) {
     for (const y of years) {
         const top1 = journal.years[y].top1;
         $box.append(`
-            <div class="hm-cell" style="background: ${cellBackgroud(top1)}">
+            <div class="hm-cell" style="background: ${cellBackground(top1)}">
             </div>
         `);
     }

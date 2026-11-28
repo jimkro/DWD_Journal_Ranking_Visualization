@@ -1,28 +1,31 @@
 .story {
     position: sticky;
-    top: 15vh;
-    height: 70vh;
+    cursor: pointer;
+    top: calc(50vh - 244 * var(--u));
+    height: calc(488 * var(--u));
     display: flex;
-    gap: 48px;
+    gap: calc(69 * var(--u));
 }
 
 .story-text {
-    width: 300px;
+    width: calc(408 * var(--u));
     flex-shrink: 0;
 }
 
 .story-nav {
     list-style: none;
     padding: 0;
-    margin: 0 0 48px;
+    margin: 0 0 calc(48 * var(--u));
     font-family: var(--font-hand);
-    font-size: 16px;
+    font-size: calc(16 * var(--u));
     line-height: 1.6;
     color: var(--pencil-light);
 }
 
 .story-chart {
-    flex: 1;
+    flex: none;
+    width: calc(630 * var(--u));
+    height: calc(462 * var(--u));
     border: 1.3px solid var(--pencil-light);
 }
 
@@ -35,7 +38,7 @@
 }
 
 .story .highlight {
-    margin-left: -6px;
+    margin-left: calc(-6 * var(--u));
 }
 
 .story-nav .highlight {
@@ -171,7 +174,7 @@
 }
 
 .story-steps {
-    margin-top: -70vh;
+    margin-top: calc(-488 * var(--u));
 }
 
 .story-key .highlight {
@@ -186,7 +189,7 @@
 
 .story-more {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(calc(16 * var(--u)));
     transition: opacity 0.7s ease-out 0.4s, transform 0.6s ease-out 0.4s;
 }
 
@@ -197,4 +200,11 @@
 
 .story-chart * {
     transition: stroke 0.6s, fill 0.6s;
+}
+
+.story-hint {
+    position: absolute;
+    right: 0;
+    top: calc(472 * var(--u));
+    margin: 0;
 }
