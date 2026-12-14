@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/race.css">
 </head>
 
 <body>
@@ -61,9 +62,22 @@
 
         <!-- 區塊 2 -->
         <section class="section">
-            <h2 class="hand-l">排名演變</h2>
-            <p class="body-small">從 2005 年開始，每年把進前三名的次數加上去。</p>
-            <!-- TODO : 放播放動畫 -->
+            <h2 class="hand-l race-title">排名演變</h2>
+            <p class="body-small race-desc">從 2005 年開始，每年把進前三名的次數加上去。</p>
+
+            <div class="race-head">
+                <button class="race-play" type="button">
+                    <svg viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="19" />
+                        <polygon points="14,12 27,20 14,28" />
+                    </svg>
+                    <span>播放</span>
+                </button>
+                <div class="race-year hand-xl"></div>
+                <svg class="race-ruler" viewBox="0 0 764 57"></svg>
+            </div>
+
+            <div id="race-bars" class="race-bars"></div>
         </section>
 
         <!-- 區塊 3 -->
@@ -72,6 +86,8 @@
             <!-- TODO : 放表格 -->
         </section>
     </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="js/race.js"></script>
 </body>
 
 </html>
