@@ -106,20 +106,25 @@ function stats(code) {
     // 每個國家進前三名的年數, 和那幾年的論文數加總 (年數一樣時比這個)
     const appear = {};
     const amount = {};
+    let usFirst = 0;
+    let tw = 0;
     for (const y of years) {
+        const d = j.years[y];
         for (const key of ["top1", "top2", "top3"]) {
             for (const t of j.years[y][key]) {
                 appear[t.c] = (appear[t.c] ?? 0) + 1;
                 amount[t.c] = (amount[t.c] ?? 0) + t.n;
             }
         }
+        if (d.top1.some((t) => t.c === "US")) usFirst++;
+        tw += d.tw;
     }
 
     // 年數多的在前, 一樣多就比論文數
     const ranked = Object.entries(appear)
         .sort((a, b) => b[1] - a[1] || amount[b[0]] - amount[a[0]]);
     
-    return {j, papers, total, peak, ranked};
+    return {j, papers, total, peak, ranked, usFirst, tw};
 }
 
 const all = {};
@@ -148,3 +153,32 @@ $(".jr-tab").on("click", (e) => {
 });
 
 render(codes[0]);
+
+// ========== 期刊總榜 ==========
+// 最常進前三名 : 可能好幾國一樣多
+function topCountry(s) {
+    const best = s.ranked[0][1];
+    const names = s.ranked
+        .filter(([c, n]) => n == best)
+        .map(([c]) => data.countries[c].zh);
+    return names.length === 1 ? `${names[0]} ${best} 年` : `${names.join("、")}各 ${best} 年`;
+}
+
+// 依總論文數由多到少排
+const order = [...codes].sort((a, b) => all[b].total - all[a].total);
+$(".jr-table tbody").html(order.map((code, rank) => {
+    const s = all[code];
+    const isA = s.j.ccf.startsWith("A");
+    return `
+        <tr>
+            <td class="col-rank">${rank + 1}</td>
+            <td class="col-name"><span class="jr-mark" style="${journalColor(code)}">${code}</span></td>
+            <td>${s.j.founded}</td>
+            <td class="${isA ? "is-a" : ""}">${s.j.ccf}</td>
+            <td>${s.total.toLocaleString("en-US")}</td>
+            <td class="col-us">${s.usFirst} 年</td>
+            <td>${topCountry(s)}</td>
+            <td class="col-tw">${s.tw}</td>
+        </tr>
+    `;
+}).join(""));

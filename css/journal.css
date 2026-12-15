@@ -253,3 +253,84 @@
     line-height: 1.4;
     color: var(--pencil-light);
 }
+
+/* ========== 期刊總榜 ========== */
+.jr-table-title {
+    margin: 0 0 calc(24 * var(--u));
+}
+
+.jr-table {
+    width: 100%;
+    border-collapse: collapse;  /* 相鄰格子的框線合成一條 */
+    table-layout: fixed;        /* 欄寬照 th 設定的寬度 */
+}
+
+.jr-table th {
+    padding: calc(8 * var(--u)) 0 calc(7 * var(--u));
+    border-bottom: 5px double var(--pen-blue);  /* 表頭下的雙線 */
+    font-family: var(--font-body);
+    font-size: calc(13 * var(--u));
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--pencil);
+    text-align: right;
+}
+
+.jr-table td {
+    height: calc(47 * var(--u));    /* + 下框線 1 = 每列 48 */
+    padding: 0;
+    border-bottom: 1px solid var(--grid-line-thick);
+    font-family: var(--font-hand);
+    font-size: calc(20 * var(--u));
+    line-height: 1.5;
+    color: var(--pen-blue);
+    text-align: right;
+}
+
+/* 欄寬 (加起來 1104) */
+.col-rank    { width: calc(72 * var(--u)); }
+.col-name    { width: calc(216 * var(--u)); }
+.col-founded { width: calc(104 * var(--u)); }
+.col-ccf     { width: calc(112 * var(--u)); }
+.col-total   { width: calc(136 * var(--u)); }
+.col-us      { width: calc(136 * var(--u)); }
+.col-top     { width: calc(216 * var(--u)); }
+.col-tw      { width: calc(112 * var(--u)); }
+
+/* 名次、期刊靠左, 其他靠右 */
+.jr-table .col-rank,
+.jr-table .col-name {
+    text-align: left;
+}
+
+.jr-table td.col-rank {
+    font-size: calc(26 * var(--u));
+    line-height: 1.2;
+}
+
+.jr-table td.col-name {
+    font-weight: 700;
+}
+
+.jr-table td.is-a   { color: var(--pen-red); }      /* CCF A 用紅筆 */
+.jr-table td.col-us { color: var(--country-us); }
+.jr-table td.col-tw { color: var(--country-tw); }
+
+/* 刊名後面的螢光筆 (期刊色, 微微歪) */
+.jr-mark {
+    position: relative;
+    isolation: isolate;     /* 讓 ::before 的 z-index: -1 只退到字的後面 */
+}
+
+.jr-mark::before {
+    content: "";
+    position: absolute;
+    left: calc(-4 * var(--u));
+    right: 0;
+    top: calc(11 * var(--u));
+    height: calc(14 * var(--u));
+    z-index: -1;
+    background: var(--c);
+    opacity: 0.8;
+    transform: rotate(0.8deg);
+}
