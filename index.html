@@ -40,7 +40,7 @@
     </header> 
     
     <main class="page">
-        <div class="page-head">
+        <div class="page-head is-home">
             <div>
                 <h1 class="hand-xl">這 21 年，演算法期刊的第一名都是誰？</h1>
                 <p class="body-small">每一格是一本期刊的一年，塗上那一年論文數最多的國家。</p>
@@ -49,8 +49,13 @@
 
         <!-- 區塊 1 -->
         <section class="section">
-            <div id="heatmap">
-
+            <div class="hm-wrap">
+                <div id="heatmap"></div>
+                <svg class="hm-note" viewBox="0 0 1148 420">
+                    <ellipse cx="408" cy="168" rx="31" ry="29" transform="rotate(6 408 168)"/>
+                    <line x1="432" y1="198" x2="532" y2="344" />
+                    <text x="698" y="355">2010 年德國、法國同分，各算一次</text>
+                </svg>
             </div>
             <div id="heatmap-legend"></div>
         </section>

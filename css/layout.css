@@ -63,7 +63,23 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: calc(32 * var(--u));
+    margin-bottom: calc(16 * var(--u));
+}
+
+.page-head h1 {
+    margin: 0;
+}
+
+.page-head p {
+    margin: calc(9 * var(--u)) 0 0;
+}
+
+.page-head.is-home {
+    margin-bottom: calc(10 * var(--u));
+}
+
+.page-head.is-home p {
+    margin-top: calc(15 * var(--u));
 }
 
 /* 國家 / 期刊切換 */
