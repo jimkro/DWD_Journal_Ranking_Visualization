@@ -14,21 +14,19 @@ function countryColor(code) {
     return `var(--country-${code.toLowerCase()}, var(--country-other))`;
 }
 
-// 方塊背景
-function cellBackground(top1) {
-    if (top1.length === 1) return countryColor(top1[0].c);
-
-    const step = 100 / top1.length;
-    const parts = top1.map((item, i) => 
-        `${countryColor(item.c)} ${i * step}% ${(i + 1) * step}%`
+// 方塊
+function cellHTML(top1) {
+    const parts = top1.map((item) =>
+        `<span style="background: ${countryColor(item.c)}"></span>`
     );
-    return `linear-gradient(to right, ${parts.join(", ")})`;
+    return `<div class="hm-cell">${parts.join("")}</div>`;
 }
 
 // 橫向年份文字
 $box.append(`<div></div>`);
 for (const y of years) {
-    $box.append(`<div class="hm-year">${String(y).slice(2)}</div>`);
+    const label = (y % 5 === 0) ? y : "";
+    $box.append(`<div class="hm-year">${label}</div>`);
 }
 
 // 每本期刊一列：期刊名稱 + 每年方塊
@@ -37,10 +35,7 @@ for (const [abbr, journal] of Object.entries(data.journals)) {
 
     for (const y of years) {
         const top1 = journal.years[y].top1;
-        $box.append(`
-            <div class="hm-cell" style="background: ${cellBackground(top1)}">
-            </div>
-        `);
+        $box.append(cellHTML(top1));
     }
 }
 
@@ -61,9 +56,11 @@ const ranking = Object.entries(wins).sort((a, b) => b[1] - a[1]);
 const $legend = $('#heatmap-legend');
 for (const [code, count] of ranking) {
     $legend.append(`
-        <div class="hm-legend-item">
-            <span class="hm-swatch" style="background: ${countryColor(code)}"></span>
+        <div class="hm-legend-item" style="--c: ${countryColor(code)}">
+            <span class="hm-swatch"></span>
             ${data.countries[code].zh} ${count}
         </div>
     `);
 }
+
+$legend.append(`<span class="hm-legend-note">（拿第一的次數，同分都算）</span>`);

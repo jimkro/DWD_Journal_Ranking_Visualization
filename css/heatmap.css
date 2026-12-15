@@ -1,51 +1,109 @@
 /* 熱圖排版：期刊名稱欄 + 21 年 */
 #heatmap {
     display: grid;
-    grid-template-columns: calc(120 * var(--u)) repeat(21, 1fr);
-    gap: calc(4 * var(--u));
+    grid-template-columns: calc(140 * var(--u)) repeat(21, calc(40 * var(--u)));
+    grid-template-rows: auto;
+    grid-auto-rows: calc(40 * var(--u));
+    gap: calc(8 * var(--u));
 }
 
 /* 橫向年份文字 */
 .hm-year {
+    padding: 0 0 calc(4 * var(--u)) calc(4 * var(--u));
     font-family: var(--font-hand);
     font-size: calc(13 * var(--u));
+    line-height: 1.2;
     color: var(--pencil-light);
-    text-align: center;
+    align-self: end;
 }
 
 /* 期刊名稱 */
 .hm-label {
+    padding-right: calc(12 * var(--u));
     font-family: var(--font-hand);
     font-size: calc(20 * var(--u));
+    line-height: 1.5;
     color: var(--pen-blue);
+    text-align: right;
     align-self: center;
 }
 
 /* 方塊 */
 .hm-cell {
-    aspect-ratio: 1;
-    border: 1px solid var(--pencil-light);
+    display: flex;
+}
+
+.hm-cell span {
+    flex: 1;
+    border-radius: calc(2 * var(--u));
 }
 
 /* 圖例 */
 #heatmap-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(16 * var(--u));
-    margin-top: calc(16 * var(--u));
+    align-items: center;
+    gap: calc(44 * var(--u));
+    margin-top: calc(24 * var(--u));
     font-family: var(--font-hand);
     font-size: calc(16 * var(--u));
+    line-height: 1.4;
 }
 
-/* 圖例：每一國 */
+/* 圖例：每一國 (色塊和字都用 --c) */
 .hm-legend-item {
     display: flex;
     align-items: center;
-    gap: calc(6 * var(--u));
+    gap: calc(8 * var(--u));
+    color: var(--c);
 }
 
 /* 圖例：色塊 */
 .hm-swatch {
-    width: calc(14 * var(--u));
-    height: calc(14 * var(--u));
+    position: relative;
+    top: calc(4 * var(--u));
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: var(--c);
+}
+
+/* 圖例：最後的灰字說明 */
+.hm-legend-note {
+    position: relative;
+    top: calc(4 * var(--u));
+    margin-left: calc(3 * var(--u));
+    color: var(--pencil-light);
+}
+
+/* 熱圖 + 紅筆批註的外框 */
+.hm-wrap {
+    position: relative;
+    padding-bottom: calc(34 * var(--u)); 
+}
+
+/* 紅筆批註 : 跟 Figma 熱圖框一樣大, 疊在熱圖上面 */
+.hm-note {
+    position: absolute;
+    left: 0;
+    top: calc(-24 * var(--u));      /* Figma 框的頂端在年份上面 24 */
+    width: calc(1148 * var(--u));
+    height: calc(420 * var(--u));
+    overflow: visible;
+    pointer-events: none;   /* 只是裝飾, 不擋滑鼠 */
+}
+
+.hm-note ellipse,
+.hm-note line {
+    fill: none;
+    stroke: var(--pen-red);
+    stroke-width: 1.3;
+}
+
+.hm-note text {
+    font-family: var(--font-hand);
+    font-size: 16px;
+    fill: var(--pen-red);
+    text-anchor: end;           /* x 是文字的右邊 */
+    dominant-baseline: middle;
 }
