@@ -60,8 +60,6 @@
 
 /* 圖例：色塊 */
 .hm-swatch {
-    position: relative;
-    top: calc(4 * var(--u));
     width: calc(18 * var(--u));
     height: calc(18 * var(--u));
     border-radius: calc(2 * var(--u));
@@ -70,8 +68,6 @@
 
 /* 圖例：最後的灰字說明 */
 .hm-legend-note {
-    position: relative;
-    top: calc(4 * var(--u));
     margin-left: calc(3 * var(--u));
     color: var(--pencil-light);
 }
