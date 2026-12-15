@@ -55,7 +55,7 @@ function render(code) {
     // 內頁上半
     const avg = Math.round(s.total / years.length);
     $(".jr-name").text(code);
-    $(".jr-ccf").text(`CFF ${s.j.ccf}`);
+    $(".jr-ccf").text(`CCF ${s.j.ccf}`);
     $(".jr-full").text(`${s.j.full}，${s.j.founded} 年創刊。`);
     $(".jr-summary").text(`${years.length} 年共 ${s.total.toLocaleString("en-US")} 篇，平均每年 ${avg} 篇。`);
 }
