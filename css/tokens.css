@@ -7,6 +7,7 @@
     /* === 顏色區域 ===*/
     /* 紙 */
     --paper: #eef3e3;
+    --paper-inner: #f7f9ef;
     --grid-line-thick: #DEECCE;
     --grid-line-light: #E5F0D6;
 

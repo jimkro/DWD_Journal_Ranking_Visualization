@@ -1,0 +1,159 @@
+/*
+    排名－期刊頁 : 索引標籤 + 內頁 + 期刊總榜
+*/
+
+/* ========== 期刊索引 ========== */
+/* 第一個區塊上面不留空 */
+.jr-index-section {
+    padding-top: 0;
+}
+
+/* 整組 (標籤 + 內頁) 的外框, 先把 Figma 的大小佔好 */
+.jr-index {
+    position: relative;
+    width: calc(1116 * var(--u));
+    height: calc(561 * var(--u));
+}
+
+/* --- 索引標籤 --- */
+.jr-tabs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: calc(6 * var(--u));
+}
+
+.jr-tab {
+    position: relative;
+    width: calc(166 * var(--u));
+    height: calc(52 * var(--u));
+    margin-top: calc(3 * var(--u));
+    display: flex;                  /* 按鈕預設會把字垂直置中, 改成從上面排 */
+    flex-direction: column;
+    align-items: center;
+    padding: calc(6 * var(--u)) 0 0;
+    border: none;
+    background: var(--c);           /* 期刊色, JS 設定 */
+    opacity: 0.7;
+    transform: rotate(var(--r));    /* 歪的角度, JS 設定 */
+    cursor: pointer;
+    transition: height 0.3s ease, margin-top 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.jr-tab:hover {
+    opacity: 0.9;
+}
+
+/* 目前這本 : 變高、不歪、不透明 */
+.jr-tab.is-current {
+    height: calc(66 * var(--u));
+    margin-top: 0;
+    opacity: 1;
+    transform: none;
+    z-index: 2;
+}
+
+.jr-tab-name {
+    font-family: var(--font-hand);
+    font-size: calc(22 * var(--u));
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--pen-blue);
+}
+
+.jr-tab-zh {
+    margin-top: calc(-5 * var(--u));
+    font-family: var(--font-hand);
+    font-size: calc(13 * var(--u));
+    line-height: 1.2;
+    color: var(--pencil);
+}
+
+/* --- 內頁後面的兩張紙 (只露出右邊和下面) --- */
+.jr-sheet {
+    position: absolute;
+    left: calc(8 * var(--u));
+    top: calc(62 * var(--u));
+    width: calc(1102 * var(--u));
+    height: calc(491 * var(--u));
+    border: 1px solid var(--pencil-light);
+    box-sizing: border-box;
+}
+
+.jr-sheet-2 {
+    left: calc(14 * var(--u));
+    top: calc(68 * var(--u));
+    width: calc(1101 * var(--u));
+    height: calc(490 * var(--u));
+}
+
+/* --- 內頁 --- */
+.jr-page {
+    position: absolute;
+    left: 0;
+    top: calc(54 * var(--u));
+    z-index: 1;     /* 蓋住沒選到的標籤和後面的紙 */
+    width: calc(1104 * var(--u));
+    height: calc(493 * var(--u));
+    padding: calc(28 * var(--u)) calc(36 * var(--u)) 0;
+    box-sizing: border-box;
+    background: var(--paper-inner);
+}
+
+/* 手繪框 : 比內頁大一點, 線頭超出去 */
+.jr-frame {
+    position: absolute;
+    left: calc(-4 * var(--u));
+    top: calc(-3 * var(--u));
+    width: calc(1111 * var(--u));
+    height: calc(499 * var(--u));
+    overflow: visible;
+    pointer-events: none;   /* 只是裝飾, 不擋滑鼠 */
+}
+
+.jr-frame line {
+    stroke: var(--pen-blue);
+    stroke-width: 1.4;
+}
+
+/* 刊名 + CCF 紅圈 */
+.jr-head {
+    display: flex;
+    align-items: center;
+    gap: calc(21 * var(--u));
+}
+
+.jr-name {
+    margin: 0;
+}
+
+.jr-ccf {
+    position: relative;
+    padding: calc(7 * var(--u)) calc(11 * var(--u));
+    color: var(--pen-red);
+}
+
+/* 紅圈 : 圓角 50% 的框就是橢圓, 再歪 5 度 */
+.jr-ccf::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--pen-red);
+    border-radius: 50%;
+    transform: rotate(5deg);
+}
+
+.jr-full {
+    margin: calc(8 * var(--u)) 0 0;
+}
+
+.jr-summary {
+    margin: calc(14 * var(--u)) 0 0;
+}
+
+.jr-divider {
+    margin: calc(16 * var(--u)) 0 0;
+    border: none;
+    border-top: 1px solid var(--pencil-light);
+}

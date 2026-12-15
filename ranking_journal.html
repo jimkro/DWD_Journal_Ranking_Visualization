@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/journal.css">
 </head>
 
 <body>
@@ -42,7 +43,7 @@
         <div class="page-head">
             <div>
                 <h1 class="hand-xl">排名</h1>
-                <p class="body-small">每本期刊每一年論文數的前三名國家，各記一次「進榜」。同分的國家都算。</p>
+                <p class="body-small">六本期刊像貼在筆記本上的索引標籤，點一張就翻到那本期刊。</p>
             </div>
 
             <nav class="sub-switch">
@@ -52,9 +53,36 @@
             </nav>
         </div>
 
-        <!-- 區塊 1 -->
-        <section class="section">
-            <h2 class="hand-l">期刊索引</h2>
+        <!-- 區塊 1 : 期刊索引 (標籤 + 內頁) -->
+        <section class="section jr-index-section">
+            <div class="jr-index">
+                <!-- 6 張索引標籤 (由 js 生成) -->
+                <div class="jr-tabs"></div>
+
+                <!-- 內頁後面的兩張紙 -->
+                <div class="jr-sheet"></div>
+                <div class="jr-sheet jr-sheet-2"></div>
+
+                <!-- 內頁 -->
+                <div class="jr-page">
+                    <!-- 手繪的內頁框 : 四條線 -->
+                    <svg class="jr-frame" viewBox="-4 -3 1111 499">
+                        <line x1="8" y1="3" x2="1104" y2="3" />
+                        <line x1="10" y1="0" x2="10" y2="490" />
+                        <line x1="1097" y1="-3" x2="1097" y2="496" />
+                        <line x1="-4" y1="479" x2="1107" y2="479" />
+                    </svg>
+
+                    <!-- 上半 : 刊名 + CFF + 介紹 -->
+                    <div class="jr-head">
+                        <h2 class="hand-xl jr-name"></h2>
+                        <span class="hand-m jr-ccf"></span>
+                    </div>
+                    <p class="body-small jr-full"></p>
+                    <p class="hand-s jr-summary"></p>
+                    <hr class="jr-divider">
+                </div>
+            </div>
         </section>
 
         <!-- 區塊 2 -->
@@ -62,6 +90,8 @@
             <h2 class="hand-l">期刊總榜</h2>
         </section>
     </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="js/journal.js"></script>
 </body>
 
 </html>
