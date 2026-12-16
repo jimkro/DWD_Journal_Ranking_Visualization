@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/versus.css">
     <link rel="stylesheet" href="css/race.css">
 </head>
 
@@ -55,9 +56,47 @@
 
         <!-- 區塊 1 -->
         <section class="section">
-            <h2 class="hand-l">國家對戰</h2>
-            <p class="body-small">選擇兩個國家互相比拚數據。</p>
-            <!-- TODO : 放對戰 -->
+            <h2 class="hand-l vs-title">國家對戰</h2>
+            <p class="body-small vs-desc">選擇兩個國家互相比拚數據。</p>
+            
+            <div class="vs-head">
+                <button class="vs-side vs-left" type="button" data-side="left">
+                    <div class="vs-name-row">
+                        <span class="vs-name"></span>
+                        <svg class="vs-arrow" viewBox="0 0 14 7"><path d="M1 1 L7 6 L13 1"></path></svg>
+                    </div>
+                    <svg class="vs-underline" viewBox="0 0 480 4" preserveAspectRatio="none"><path d="M0 1.5 Q240 3.5 480 1" /></svg>
+                    <p class="vs-en"></p>
+                </button>
+
+                <div class="vs-mid"><span>對</span></div>
+
+                <button class="vs-side vs-right" type="button" data-side="right">
+                    <div class="vs-name-row">
+                        <svg class="vs-arrow" viewBox="0 0 14 7"><path d="M1 1 L7 6 L13 1"></path></svg>
+                        <span class="vs-name"></span>
+                    </div>
+                    <svg class="vs-underline" viewBox="0 0 480 4" preserveAspectRatio="none"><path d="M0 1 Q240 3.5 480 1.5" /></svg>
+                    <p class="vs-en"></p>
+                </button>
+                <div class="vs-menu">
+                    <p class="vs-menu-title">換一個國家：</p>
+                    <div class="vs-menu-options"></div>
+                </div>
+            </div>
+            
+            <div id="vs-rows" class="vs-rows"></div>
+
+            <div class="vs-chart">
+                <div class="vs-chart-head">
+                    <p class="vs-chart-title">每年進前三名的次數</p>
+                    <div class="vs-legend">
+                        <span class="vs-legend-l"></span>
+                        <span class="vs-legend-r"></span>
+                    </div>
+                </div>
+                <svg class="vs-lines" viewBox="0 568 1104 240"></svg>
+            </div>
         </section>
 
         <!-- 區塊 2 -->
@@ -87,6 +126,7 @@
         </section>
     </main>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="js/versus.js"></script>
     <script type="module" src="js/race.js"></script>
 </body>
 
