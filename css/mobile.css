@@ -5,7 +5,7 @@
 
     /* 1. 尺寸單位改成以 480 寬為基準 → 字和間距放大 */
     :root {
-        --u: calc(100vw / 480);
+        --u: calc(100vw / 600);
         --content-width: calc(100vw - 40 * var(--u));
     }
 
@@ -93,5 +93,164 @@
 
     .story-steps {
         display: none;
+    }
+
+    /* ========== 排名頁 (國家、期刊) ========== */
+
+    /* 「國家 / 期刊」不要被擠成直的 */
+    .sub-switch {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+        /* --- 國家對戰：兩邊國名 --- */
+    .vs-side {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .vs-name {
+        font-size: calc(36 * var(--u));
+    }
+
+    /* --- 國家對戰：六項比較, 項目名稱移到上面, 下面左右兩條長條 --- */
+    .vs-row {
+        grid-template-columns: calc(64 * var(--u)) 1fr 1fr calc(64 * var(--u));
+        grid-template-areas:
+            "label label label label"
+            "val-l track-l track-r val-r";
+        row-gap: calc(2 * var(--u));
+        height: auto;
+        padding: calc(6 * var(--u)) 0 calc(10 * var(--u));
+    }
+
+    .vs-label   { grid-area: label; }
+    .vs-val-l   { grid-area: val-l; }
+    .vs-track-l { grid-area: track-l; }
+    .vs-track-r { grid-area: track-r; }
+    .vs-val-r   { grid-area: val-r; }
+
+    /* --- 國家對戰：折線圖保持原本大小, 左右滑著看 --- */
+    .vs-chart {
+        overflow-x: auto;
+    }
+
+    .vs-chart-head {
+        position: sticky;   /* 滑動時, 標題和圖例留在原地 */
+        left: 0;
+    }
+
+    .vs-lines {
+        width: calc(1104 * var(--u));
+    }
+
+        /* --- 排名演變 --- */
+    .race-head {
+        flex-wrap: wrap;    /* 時間尺換到下一行 */
+        height: auto;
+        row-gap: calc(8 * var(--u));
+        margin-bottom: calc(24 * var(--u));
+    }
+
+    .race-year {
+        margin-left: calc(24 * var(--u));
+    }
+
+    .race-ruler {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 764 / 57;
+    }
+
+    .race-ruler text {
+        font-size: 26px;    /* viewBox 的單位, 整張尺縮小後約 12px */
+    }
+
+    .race-bars {
+        --race-k: 2.6;      /* 美國 114 次 × 2.6 ≈ 296, 放得進手機 */
+    }
+
+    /* --- 完整排行榜：欄位縮窄, 國家欄吃剩下的寬度 --- */
+    .rk-table th              { width: calc(90 * var(--u)); }
+    .rk-table th.col-rank     { width: calc(40 * var(--u)); }
+    .rk-table th.col-name     { width: auto; }
+
+    .rk-table td {
+        font-size: calc(17 * var(--u));
+    }
+
+        /* --- 期刊索引：標籤排成三欄兩列, 內頁不再固定大小 --- */
+    .jr-index {
+        width: auto;
+        height: auto;
+    }
+
+    .jr-tabs {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: calc(6 * var(--u));
+    }
+
+    .jr-tab,
+    .jr-tab.is-current {
+        width: auto;
+        height: calc(52 * var(--u));
+        margin-top: 0;
+    }
+
+    .jr-sheet,
+    .jr-frame {
+        display: none;      /* 後面的紙和手繪框是照桌面大小畫的, 手機先拿掉 */
+    }
+
+    .jr-page {
+        position: static;
+        width: auto;
+        height: auto;
+        margin-top: calc(10 * var(--u));
+        padding: calc(24 * var(--u)) calc(20 * var(--u));
+        border: 1.4px solid var(--pen-blue);
+    }
+
+    .jr-body {
+        flex-direction: column;   /* 面積圖在上, 正字在下 */
+    }
+
+    .jr-area {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 600 / 240;
+    }
+
+    .jr-area text {
+        font-size: 18px;    /* viewBox 的單位, 整張圖縮小後約 10px */
+    }
+
+    .jr-area .jr-peak-label {
+        font-size: 24px;
+    }
+
+        /* --- 期刊總榜：八欄一起縮窄 --- */
+    .col-rank    { width: calc(28 * var(--u)); }
+    .col-name    { width: calc(104 * var(--u)); }
+    .col-founded { width: calc(48 * var(--u)); }
+    .col-ccf     { width: calc(40 * var(--u)); }
+    .col-total   { width: calc(56 * var(--u)); }
+    .col-us      { width: calc(48 * var(--u)); }
+    .col-top     { width: calc(80 * var(--u)); }
+    .col-tw      { width: calc(36 * var(--u)); }
+
+    .jr-table td {
+        font-size: calc(15 * var(--u));
+    }
+
+    .jr-table td.col-rank {
+        font-size: calc(20 * var(--u));
+    }
+
+    .rk-table th,
+    .jr-table th {
+        border-bottom-width: 3px;
     }
 }

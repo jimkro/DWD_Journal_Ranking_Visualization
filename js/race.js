@@ -74,7 +74,7 @@ function render(i) {
     top8(i).forEach(([code, count], rank) => {
         const $row = $(`.race-row[data-code="${code}"]`);
         $row.removeClass("is-out").css("transform", `translateY(calc(${rank * 40} * var(--u)))`);
-        $row.find(".race-bar").css("width", `calc(${count * 8} * var(--u))`);
+        $row.find(".race-bar").css("width", `calc(${count} * var(--race-k) * var(--u))`);
         $row.find(".race-value").text(count); 
     });
 

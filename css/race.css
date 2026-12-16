@@ -89,6 +89,7 @@
 
 /* 排行 : 一列一國, 由上往下排 */
 .race-bars {
+    --race-k: 8;
     position: relative;
     height: calc(310 * var(--u));    /* 8 列：30 × 8 + 間距 10 × 7 */
 }
