@@ -277,7 +277,7 @@
 }
 
 .jr-table td {
-    height: calc(47 * var(--u));    /* + 下框線 1 = 每列 48 */
+    height: calc(48 * var(--u));    /* + 下框線 1 = 每列 48 */
     padding: 0;
     border-bottom: 1px solid var(--grid-line-thick);
     font-family: var(--font-hand);
@@ -285,6 +285,14 @@
     line-height: 1.5;
     color: var(--pen-blue);
     text-align: right;
+}
+
+/* 列與列之間 : 用背景畫一整條點點線 (畫 1.2、空 1.2), 不會在格子交界黏在一起 */
+.jr-table tbody tr {
+    background: repeating-linear-gradient(to right,
+            var(--pencil-light) 0 1.2px,
+            transparent 1.2px 3.6px)
+        bottom / 100% 1.2px no-repeat;
 }
 
 /* 欄寬 (加起來 1104) */
