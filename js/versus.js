@@ -13,19 +13,23 @@ let right = "DE";
 const perYear = {};
 // firsts[國家] = 拿第一的次數
 const firsts = {};
+// place[國家] = [第 1 名次數, 第 2 名次數, 第 3 名次數]
+const place = {};
 for (const c of codes) {
     perYear[c] = years.map(() => 0);
     firsts[c] = 0;
+    place[c] = [0, 0, 0];
 }
 
 for (const j of Object.values(data.journals)) {
     years.forEach((y, i) => {
-        for (const key of ["top1", "top2", "top3"]) {
+        ["top1", "top2", "top3"].forEach((key, k) => {
             for (const t of j.years[y][key]) {
                 perYear[t.c][i]++;
+                place[t.c][k]++;
                 if (key === "top1") firsts[t.c]++;
             }
-        }
+        });
     });
 }
 
@@ -52,7 +56,26 @@ const METRICS = [
 
 const CHOICES = ["US", "DE", "IL", "FR", "GB", "CN", "TW"];
 
+const board = [...codes].sort((a, b) =>
+    total[b] - total[a] ||
+    place[b][0] - place[a][0] ||
+    place[b][1] - place[a][1] ||
+    a.localeCompare(b)
+);
+
 let openSide = null;
+
+$(".rk-table tbody").html(board.map((c) => `
+    <tr data-code="${c}">
+        <td class="col-rank">${rankAll[c]}</td>
+        <td class="col-name">${data.countries[c].zh}</td>
+        <td>${place[c][0]}</td>
+        <td>${place[c][1]}</td>
+        <td>${place[c][2]}</td>
+        <td class="col-total">${total[c]}</td>
+        <td>${rank5[c]}</td>
+    </tr>
+`).join(""));
 
 $("#vs-rows").html(METRICS.map((m) => `
     <div class="vs-row">
@@ -159,6 +182,15 @@ function renderChart() {
     $(".vs-legend-r").text(`── ${data.countries[right].zh}`);
 }
 
+function renderBoard() {
+    $(".rk-table tbody tr").each((i, el) => {
+        const c = $(el).data("code");
+        const hl = c === left || c === right;
+        $(el).toggleClass("is-hl", hl);
+        $(el).css("--c", hl ? countryColor(c) : "");
+    });
+}
+
 function render() {
     $("#vs-rows, .vs-chart").attr("style", `--cl: ${countryColor(left)}; --cr: ${countryColor(right)};`);
 
@@ -166,6 +198,7 @@ function render() {
     renderSide($(".vs-right"), right);
     renderRows();
     renderChart();
+    renderBoard();
 
     $(document).trigger("vs:change", [left, right]);
 }

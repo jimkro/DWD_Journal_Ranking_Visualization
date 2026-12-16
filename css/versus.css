@@ -369,3 +369,52 @@
 .vs-option.is-current .vs-option-note {
     color: var(--pen-red);
 }
+
+/* ========== 完整排行榜 ========== */
+.rk-title {
+    margin: 0 0 calc(24 * var(--u));
+}
+
+.rk-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* 欄寬 : 名次 96, 國家 248, 其他五欄各 152 (加起來 1104) */
+.rk-table th {
+    width: calc(152 * var(--u));
+    padding: calc(8 * var(--u)) 0 calc(7 * var(--u));
+    border-bottom: 5px double var(--pen-blue);
+    font-family: var(--font-body);
+    font-size: calc(13 * var(--u));
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--pencil);
+    text-align: right;
+}
+
+.rk-table th.col-rank { width: calc(96 * var(--u)); }
+.rk-table th.col-name { width: calc(248 * var(--u)); }
+
+.rk-table td {
+    height: calc(39 * var(--u));    /* + 下框線 1 = 每列 40 */
+    padding: 0;
+    border-bottom: 1px solid var(--grid-line-thick);
+    font-family: var(--font-hand);
+    font-size: calc(20 * var(--u));
+    line-height: 1.5;
+    color: var(--c, var(--pencil));     /* 國家對戰選到的兩國才有顏色 */
+    text-align: right;
+}
+
+.rk-table .col-rank,
+.rk-table .col-name {
+    text-align: left;
+}
+
+/* 合計一律粗體 ; 選到的國家, 國名也粗體 */
+.rk-table td.col-total,
+.rk-table tr.is-hl td.col-name {
+    font-weight: 700;
+}
