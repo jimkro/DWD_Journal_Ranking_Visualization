@@ -54,7 +54,7 @@ const METRICS = [
     {label: "近 5 年排名", value: (c) => rank5[c], rank: true},
 ];
 
-const CHOICES = ["US", "DE", "IL", "FR", "GB", "CA", "IT", "CN", "TW", "AT", "AU", "CH", "DK", "IN", "JP", "NL", "NO", "SE"];
+const CHOICES = ["US", "DE", "IL", "FR", "GB", "CA", "CN", "IT", "AU", "CH", "IN", "JP", "NL", "AT", "DK", "NO", "SE", "TW"];
 
 const board = [...codes].sort((a, b) =>
     total[b] - total[a] ||
