@@ -40,8 +40,22 @@
     stroke-width: 1.5;
 }
 
-.race-play polygon {
+.race-play polygon,
+.race-play rect {
     fill: var(--pen-blue);
+}
+
+/* 平常顯示三角形 (播放), 播放中換成兩條直線 (暫停) */
+.race-pause {
+    display: none;
+}
+
+.race-play.is-playing polygon {
+    display: none;
+}
+
+.race-play.is-playing .race-pause {
+    display: inline;
 }
 
 .race-year {

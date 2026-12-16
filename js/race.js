@@ -88,20 +88,37 @@ let timer = null;              // 播放用的計時器
 
 render(0);  // 一開始先停在 2005 年
 
-function play() {
-    clearInterval(timer); // 如果正在播就可以先停掉, 避免兩個同時跑
-    current = 0;
+let playing = false;           // 現在是不是正在播
+
+// 換按鈕的字和圖示
+function setButton(label) {
+    $(".race-play").toggleClass("is-playing", playing);
+    $(".race-play span").text(label);
+}
+
+// 往下一年 ; 到最後一年就停
+function step() {
+    current++;
     render(current);
+    if (current === LAST) stop("再播一次");
+}
 
-    timer = setInterval(() => {
-        current++;
+// 開始播 (播完了就從頭, 暫停中就接著播)
+function start() {
+    if (current === LAST) {
+        current = 0;
         render(current);
+    }
+    playing = true;
+    timer = setInterval(step, 600);
+    setButton("暫停");
+}
 
-        if (current === LAST) { // 到最後一年就停下
-            clearInterval(timer);
-            $(".race-play span").text("再播一次");
-        }
-    }, 600);
+// 停下來, 按鈕換成 label
+function stop(label) {
+    clearInterval(timer);
+    playing = false;
+    setButton(label);
 }
 
 function setHighlight(list) {
@@ -115,7 +132,11 @@ function setHighlight(list) {
 
 setHighlight(["US", "DE"]);
 
-$(".race-play").on("click", play);
+// 按鈕 : 播放中按就暫停, 沒在播按就開始
+$(".race-play").on("click", () => {
+    if (playing) stop("繼續");
+    else start();
+});
 
 $(document).on("vs:change", (e, left, right) => {
     setHighlight([left, right]);
