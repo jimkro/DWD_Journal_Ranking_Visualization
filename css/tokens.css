@@ -27,12 +27,12 @@
     --country-gb: #c46a2b; /* 英國 */
     --country-il: #A5801C; /* 以色列 */
     --country-it: #2a7f8c; /* 義大利 */
-    --country-us: #34508c; /* 美國 */
-    --country-tw: #c8382b; /* 臺灣 */
+    --country-us: #27375f; /* 美國 */
+    --country-tw: #aa352a; /* 臺灣 */
 
     /* 其餘國家沒有專屬色 (用對戰的位置配色)*/
-    --side-left: var(--pencil);
-    --side-right: #646b61;
+    --side-left: #6888b3;
+    --side-right: #a97a81;
     --country-other: var(--pencil-light); /* 非追蹤中國家的顏色 */
 
     /* === 期刊 (共 6 個) === */
