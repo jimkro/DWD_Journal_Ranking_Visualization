@@ -27,8 +27,8 @@
     --country-gb: #c46a2b; /* 英國 */
     --country-il: #A5801C; /* 以色列 */
     --country-it: #2a7f8c; /* 義大利 */
-    --country-us: var(--pen-blue); /* 美國 */
-    --country-tw: var(--pen-red); /* 臺灣 */
+    --country-us: #34508c; /* 美國 */
+    --country-tw: #c8382b; /* 臺灣 */
 
     /* 其餘國家沒有專屬色 (用對戰的位置配色)*/
     --side-left: var(--pencil);
@@ -50,7 +50,7 @@
     --u: calc(100vw / 1440);
     --content-width: calc(1104 * var(--u));
     --page-margin: calc(168 * var(--u));
-    --nav-height: calc(96 * var(--u));
+    --nav-height: calc(76 * var(--u));
     --grid-size: calc(24 * var(--u)); /* 方格紙小格 */
     --grid-major: calc(120 * var(--u)); /* 方格紙大格 (5小格) */
 

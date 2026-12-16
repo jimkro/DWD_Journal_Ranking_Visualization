@@ -36,16 +36,29 @@
 }
 
 .nav-link {
+    position: relative;   /* 讓 ::after 以按鈕為基準定位 */
     width: calc(64 * var(--u));
     height: calc(42 * var(--u));
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.3px solid var(--pen-blue);
     font-family: var(--font-hand);
     font-size: calc(20 * var(--u));
     color: var(--pen-blue);
     text-decoration: none; /* 去除 link 的下底線 */
+}
+
+/* 手繪框：四條各自有點歪的線 */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: calc(-4 * var(--u));
+    top: calc(-5 * var(--u));
+    width: calc(72 * var(--u));
+    height: calc(51 * var(--u));
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -5 72 51' fill='none' stroke='%2334508c' stroke-width='1.3' stroke-linecap='round'><path d='M-3 -2 L63 -3.5 M-3 -2 L-1.8 43.8 M66.5 1.2 L65 42.5 M-1.8 44.5 L65 42.5'/></svg>") no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
 }
 
 .nav-link.is-current { 
