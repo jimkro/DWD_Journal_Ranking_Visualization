@@ -279,7 +279,6 @@
 .jr-table td {
     height: calc(48 * var(--u));    /* + 下框線 1 = 每列 48 */
     padding: 0;
-    border-bottom: 1px solid var(--grid-line-thick);
     font-family: var(--font-hand);
     font-size: calc(20 * var(--u));
     line-height: 1.5;
