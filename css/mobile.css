@@ -1,0 +1,97 @@
+/*
+    手機版
+*/
+@media (max-width: 768px) {
+
+    /* 1. 尺寸單位改成以 480 寬為基準 → 字和間距放大 */
+    :root {
+        --u: calc(100vw / 480);
+        --content-width: calc(100vw - 40 * var(--u));
+    }
+
+    /* 2. 熱圖：外框可以左右滑 */
+    .hm-wrap {
+        overflow-x: auto;
+        padding-top: calc(24 * var(--u));
+        display: grid;      /* 讓下面的遮罩和熱圖疊在同一格 */
+    }
+
+    #heatmap {
+        grid-area: 1 / 1;
+        width: max-content; /* 撐到跟 21 年一樣寬, 名稱才黏得住 */
+    }
+
+    .hm-note {
+        top: 0;
+    }
+
+    /* 左邊一整條紙色遮罩：黏在左邊, 從年份一路蓋到最下面的紅字 */
+    .hm-wrap::before {
+        content: "";
+        grid-area: 1 / 1;
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: calc(148 * var(--u));                  /* 名稱欄 140 + 縫 8 */
+        margin-bottom: calc(-34 * var(--u));         /* 往下多蓋到批註文字那一行 */
+        background: var(--paper);
+    }
+
+    /* 期刊名稱黏在左邊, 疊在遮罩上面 */
+    .hm-label {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+    }
+
+    /* 圖例換行後, 上下間距不要那麼大 */
+    #heatmap-legend {
+        gap: calc(12 * var(--u)) calc(24 * var(--u));
+    }
+
+    /* 3. 捲動敘事：改成上下排, 不黏住 */
+    .story {
+        position: static;
+        height: auto;
+        flex-direction: column;
+        gap: calc(24 * var(--u));
+    }
+
+    .story-text {
+        width: auto;
+    }
+
+    .story-nav {
+        margin-bottom: calc(24 * var(--u));
+    }
+
+    .story-chart {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 630 / 462;
+    }
+
+    /* 圖裡的字放大一點 (單位是 viewBox 的座標) */
+    .story-chart .chart-title,
+    .story-chart .tl-name,
+    .story-chart .end-label,
+    .story-chart .mark-label {
+        font-size: 20px;
+    }
+
+    .story-chart .avg-label,
+    .story-chart .tl-year,
+    .story-chart .tl-tick,
+    .story-chart .bar-tick {
+        font-size: 18px;
+    }
+
+    .story-hint {
+        position: static;
+        text-align: right;
+    }
+
+    .story-steps {
+        display: none;
+    }
+}

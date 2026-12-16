@@ -276,8 +276,10 @@ function render(chapter) {
 
     // 右邊圖示區
     $(".story-chart").html(`<svg viewBox="0 0 ${W} ${H}">${frame()}${charts[chapter]()}</svg>`);
-    $(".story-hint").text(
-        chapter === LAST ? "按一下回到第一段或按 ↑ 鍵往前一段" : "按 ↓ 鍵或點一下看下一段"
+        $(".story-hint").text(
+        phone.matches
+            ? (chapter === LAST ? "點一下回到第一段" : "點一下看下一段")
+            : (chapter === LAST ? "按一下回到第一段或按 ↑ 鍵往前一段" : "按 ↓ 鍵或點一下看下一段")
     );
 }
 
@@ -316,8 +318,12 @@ function goTo(i) {
 }
 
 // 點擊事件
+const phone = window.matchMedia("(max-width: 768px)");
+
 $("#story").on("click", () => {
-    goTo(current === LAST ? 0 : current + 1);
+    const next = current === LAST ? 0 : current + 1;
+    if (phone.matches) show(next);   // 手機：直接換成下一段
+    else goTo(next);                 // 桌機：照舊捲到下一段
 });
 
 // 按鍵事件
@@ -337,4 +343,6 @@ $(document).on("keydown", (e) => {
     }
 });
 
-render(0);
+// 手機沒有捲動偵測, 一開始就直接亮起第一段
+if (phone.matches) show(0);
+else render(0);
