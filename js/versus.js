@@ -54,7 +54,7 @@ const METRICS = [
     {label: "近 5 年排名", value: (c) => rank5[c], rank: true},
 ];
 
-const CHOICES = ["US", "DE", "IL", "FR", "GB", "CN", "TW"];
+const CHOICES = ["US", "DE", "IL", "FR", "GB", "CA", "IT", "CN", "TW", "AT", "AU", "CH", "DK", "IN", "JP", "NL", "NO", "SE"];
 
 const board = [...codes].sort((a, b) =>
     total[b] - total[a] ||
@@ -103,8 +103,8 @@ function format(m, v) {
     return m.rank ? `第 ${v}` : v;
 }
 
-function countryColor(code) {
-    return `var(--country-${code.toLowerCase()}, var(--pencil))`;
+function countryColor(code, side) {
+    return `var(--country-${code.toLowerCase()}, var(--side-${side}))`;
 }
 
 function lx(i) {
@@ -125,8 +125,8 @@ function drawLine(code, side) {
     return svg + "</g>";
 }
 
-function renderSide($side, code) {
-    $side.attr("style", `--c: ${countryColor(code)}`);
+function renderSide($side, code, side) {
+    $side.attr("style", `--c: ${countryColor(code, side)}`);
     $side.find(".vs-name").text(data.countries[code].zh);
     $side.find(".vs-en").text(data.countries[code].en);
 }
@@ -186,16 +186,17 @@ function renderBoard() {
     $(".rk-table tbody tr").each((i, el) => {
         const c = $(el).data("code");
         const hl = c === left || c === right;
+        const side = c === left ? "left" : "right";
         $(el).toggleClass("is-hl", hl);
-        $(el).css("--c", hl ? countryColor(c) : "");
+        $(el).css("--c", hl ? countryColor(c, side) : "");
     });
 }
 
 function render() {
-    $("#vs-rows, .vs-chart").attr("style", `--cl: ${countryColor(left)}; --cr: ${countryColor(right)};`);
+    $("#vs-rows, .vs-chart").attr("style", `--cl: ${countryColor(left, "left")}; --cr: ${countryColor(right, "right")};`);
 
-    renderSide($(".vs-left"), left);
-    renderSide($(".vs-right"), right);
+    renderSide($(".vs-left"), left, "left");
+    renderSide($(".vs-right"), right, "right");
     renderRows();
     renderChart();
     renderBoard();
@@ -213,7 +214,7 @@ function openMenu(side) {
 
     $(".vs-menu-options").html(options.map((c) => `
         <button class="vs-option ${c === current ? "is-current" : ""}" type="button"
-                data-code="${c}" style="--c: ${countryColor(c)}">
+                data-code="${c}" style="--c: ${countryColor(c, side)}">
             <span class="vs-option-name">${data.countries[c].zh}</span>
             <span class="vs-option-note">${c === current ? "✓" : `${total[c]} 次`}</span>
         </button>
