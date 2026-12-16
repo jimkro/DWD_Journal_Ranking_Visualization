@@ -33,8 +33,6 @@ function top8(i) {
         .slice(0, 8); // 切出前 8 個
 }
 
-const HIGHLIGHT = ["US", "DE"]; // 有專屬色的國家
-
 // 時間尺 : 年份 -> x 座標 (2005 在 6.5, 每年往右 37.6)
 function rx(year) {
     return 6.5 + (year-2005) * 37.6;
@@ -61,17 +59,13 @@ function drawRuler(i) {
 
 // 所有出現過得國家的國家代碼
 const codes = Object.keys(final);
-$(`#race-bars`).html(codes.map((code) => {
-    const hl = HIGHLIGHT.includes(code);
-    const color = hl ? `--c: var(--country-${code.toLowerCase()});` : "";
-    return `
-        <div class="race-row ${hl ? "is-hl" : ""}" data-code="${code}" style="${color}">
-            <span class="race-name">${data.countries[code].zh}</span>
-            <span class="race-bar"></span>
-            <span class="race-value"></span>
-        </div>
-    `;
-}).join(""));
+$(`#race-bars`).html(codes.map((code) => `
+    <div class="race-row" data-code="${code}">
+        <span class="race-name">${data.countries[code].zh}</span>
+        <span class="race-bar"></span>
+        <span class="race-value"></span>
+    </div>
+`).join(""));
 
 // 畫出第 i 年的排行
 function render(i) {
@@ -92,6 +86,8 @@ const LAST = years.length - 1; // 最後一年的索引
 let current = 0;               // 顯示現在第幾年
 let timer = null;              // 播放用的計時器
 
+render(0);  // 一開始先停在 2005 年
+
 function play() {
     clearInterval(timer); // 如果正在播就可以先停掉, 避免兩個同時跑
     current = 0;
@@ -108,6 +104,19 @@ function play() {
     }, 600);
 }
 
+function setHighlight(list) {
+    $(".race-row").each((i, el) => {
+        const code = $(el).data("code");
+        const hl = list.includes(code);
+        $(el).toggleClass("is-hl", hl);
+        $(el).css("--c", hl ? `var(--country-${code.toLowerCase()})` : "");
+    });
+}
+
+setHighlight(["US", "DE"]);
+
 $(".race-play").on("click", play);
 
-render(0);  // 一開始先停在 2005 年
+$(document).on("vs:change", (e, left, right) => {
+    setHighlight([left, right]);
+});

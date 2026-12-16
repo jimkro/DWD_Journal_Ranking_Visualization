@@ -166,6 +166,8 @@ function render() {
     renderSide($(".vs-right"), right);
     renderRows();
     renderChart();
+
+    $(document).trigger("vs:change", [left, right]);
 }
 
 function openMenu(side) {
