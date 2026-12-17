@@ -222,8 +222,11 @@ function openMenu(side) {
 
     // 選單貼在哪一邊, 那一邊的箭頭翻過來
     $(".vs-menu").removeClass("is-left is-right").addClass(`is-${side} is-open`);
-    $(".vs-side").removeClass("is-open");
-    $(`.vs-side[data-side="${side}"]`).addClass("is-open");
+
+    // 捲到目前選的那一國, 讓它出現在選單中間
+    const box = $(".vs-menu-options")[0];
+    const cur = $(box).find(".is-current")[0];
+    box.scrollTop = cur.offsetTop - box.offsetTop - (box.clientHeight - cur.offsetHeight) / 2;
 }
 
 function closeMenu() {

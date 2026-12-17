@@ -332,6 +332,15 @@
     color: var(--pencil);
 }
 
+/* 選項太多 : 只顯示大約 6 個半, 其他的在便利貼裡上下滾動 */
+.vs-menu-options {
+    max-height: calc(260 * var(--u));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pencil-light) transparent;
+}
+
 /* 每個選項 : 國名在左, 次數 (或 ✓) 在右 */
 .vs-option {
     display: flex;
