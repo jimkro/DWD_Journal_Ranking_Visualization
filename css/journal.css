@@ -241,11 +241,18 @@
 }
 
 .jr-tally-mark {
-    position: relative;
-    top: calc(-3 * var(--u));   /* Figma 的正字比國名高一點 */
-    font-size: calc(26 * var(--u));
-    line-height: 1.2;
+    display: flex;              /* 讓裡面的 svg 垂直置中 */
+    align-items: center;
     color: var(--c, var(--pencil));
+}
+
+/* 正字 : 用線畫, 顏色跟著國家色 (currentColor = 上面的 color) */
+.jr-tally-svg {
+    height: calc(24 * var(--u));
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
 }
 
 .jr-tally-years {

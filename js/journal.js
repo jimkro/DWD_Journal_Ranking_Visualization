@@ -69,9 +69,25 @@ function countryColor(code) {
     return tracked.includes(code) ? `--c: var(--country-${code.toLowerCase()});` : "";
 }
 
-// 5 次一個 "正", 剩下的用 "一", "丅", "下", "止"
+// 「正」字的 5 劃, 照筆順排 (座標在 24 × 24 的格子裡)
+const STROKES = [
+    "M3 3.5 L21 3",         // 1. 上面的橫
+    "M12 3.5 L12 21",       // 2. 中間的直
+    "M12 12 L19 11.5",      // 3. 右邊的短橫
+    "M5.5 12 L5.5 21",      // 4. 左下的短直
+    "M2.5 21.2 L21.5 20.8"  // 5. 最下面的橫
+];
+
+// 正字記號畫記
 function tally(n) {
-    return "正".repeat(Math.floor(n / 5)) + ["", "一", "丅", "下", "止"][n % 5];
+    let paths = "";
+    for (let g = 0; g * 5 < n; g++) {
+        const k = Math.min(5, n - g * 5);           // 這個正字要畫幾劃
+        const d = STROKES.slice(0, k).join(" ");    // 取前 k 劃, 接成一條 path
+        paths += `<path transform="translate(${g * 28} 0)" d="${d}" />`;
+    }
+    const w = Math.ceil(n / 5) * 28; // 每個正字佔 28 寬
+    return `<svg class="jr-tally-svg" viewBox="0 0 ${w} 24" style="width: calc(${w} * var(--u))">${paths}</svg>`;
 }
 
 // 前 5 名, 每一國一列 : 國名、正字、年數
