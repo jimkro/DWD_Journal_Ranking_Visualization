@@ -251,7 +251,7 @@
     height: calc(24 * var(--u));
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.2;
+    stroke-width: 1.7;
     stroke-linecap: round;
 }
 
